@@ -1,0 +1,19 @@
+name: Test
+on: [pull_request, workflow_dispatch]
+jobs:
+  test:
+    strategy:
+      matrix:
+        os: [windows-latest, windows-11-arm, macos-latest, ubuntu-latest]
+      fail-fast: false
+    runs-on: ${{matrix.os}}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: marler8997/setup-anyzig@master
+      # Apple silicon needs Rosetta to run wibo, which is x86_64
+      - if: runner.os == 'macOS' && runner.arch == 'ARM64'
+        run: softwareupdate --install-rosetta --agree-to-license
+      # First, because it tests downloading everything as a dependency. The tests then reuse its cache.
+      - working-directory: example
+        run: zig build run --cache-dir ../.zig-cache --summary all
+      - run: zig build test --summary all
