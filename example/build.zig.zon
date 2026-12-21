@@ -1,0 +1,10 @@
+.{
+    .name = .fxc_example,
+    .fingerprint = 0x2c1030111d9e6df5,
+    .version = "0.0.0",
+    .minimum_zig_version = "0.17.1",
+    .dependencies = .{
+        .fxc = .{ .path = ".." },
+    },
+    .paths = .{""},
+}

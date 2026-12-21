@@ -1,0 +1,2 @@
+# contains fxc.exe and d3dcompiler_47.dll
+fxc-{version} version={version} "fileName=Installers/Windows SDK for Windows Store Apps Tools-*"

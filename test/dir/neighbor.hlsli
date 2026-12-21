@@ -1,0 +1,1 @@
+#define NEIGHBOR 2
